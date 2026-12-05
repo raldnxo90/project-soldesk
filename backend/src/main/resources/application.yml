@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: backend
+  datasource:
+    # docker compose에서는 환경변수(DB_URL 등)로 덮어쓴다
+    url: ${DB_URL:jdbc:mysql://localhost:3306/soldesk?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Seoul&characterEncoding=UTF-8}
+    username: ${DB_USERNAME:soldesk}
+    password: ${DB_PASSWORD:soldesk1234}
+  jpa:
+    hibernate:
+      # 실습용: 엔티티를 보고 테이블을 자동으로 만들고 고친다 (운영에서는 validate 또는 none)
+      ddl-auto: update
+    open-in-view: false
+
+server:
+  port: ${SERVER_PORT:8080}
+  servlet:
+    session:
+      timeout: 60m

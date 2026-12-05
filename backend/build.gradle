@@ -1,0 +1,48 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '4.1.2'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.soldesk'
+version = '0.0.1-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // 웹(REST API), JPA, 시큐리티, 입력값 검증
+    implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+
+    // 운영 DB: MySQL
+    runtimeOnly 'com.mysql:mysql-connector-j'
+
+    // 테스트: H2 메모리 DB로 돌려서 빌드할 때 MySQL이 없어도 통과
+    testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+    testImplementation 'org.springframework.boot:spring-boot-starter-data-jpa-test'
+    testImplementation 'org.springframework.boot:spring-boot-starter-security-test'
+    testRuntimeOnly 'com.h2database:h2'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+// JDK 17 이상이면 어떤 버전으로 빌드해도 Java 17용으로 컴파일
+tasks.withType(JavaCompile).configureEach {
+    options.release = 17
+    options.encoding = 'UTF-8'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
+
+// 실행용 jar 하나만 만들고 이름을 app.jar로 고정 (Dockerfile에서 사용)
+tasks.named('jar') {
+    enabled = false
+}
+tasks.named('bootJar') {
+    archiveFileName = 'app.jar'
+}

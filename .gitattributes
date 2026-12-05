@@ -1,0 +1,6 @@
+# Windows에서 커밋해도 리눅스 컨테이너에서 실행되는 파일은 LF 줄바꿈 유지
+* text=auto
+gradlew text eol=lf
+*.sh text eol=lf
+*.bat text eol=crlf
+*.jar binary
