@@ -16,7 +16,7 @@ export default function MainPage() {
   return (
     <>
       <section className="hero">
-        <h1>soldesk 커뮤니티</h1>
+        <h1>soldesk 커뮤니티 자동배포 테스트</h1>
         <p>Spring Boot · React · FastAPI로 만든 게시판과 챗봇입니다.</p>
         <div className="hero-actions">
           <Link to="/boards" className="btn">
