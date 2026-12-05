@@ -38,7 +38,6 @@ class BoardServiceTest {
         assertThat(detail.title()).isEqualTo("첫 글");
         assertThat(detail.writerNickname()).isEqualTo("테스터");
         assertThat(detail.viewCount()).isEqualTo(1);
-        //assertThat(detail.viewCount()).isEqualTo(100);
     }
 
     @Test
