@@ -86,6 +86,21 @@ LLM 서버가 꺼져 있어도 게시판은 정상 동작하고, 챗봇 화면�
 backend, python, mysql은 컨테이너끼리만 통신하므로 PC 쪽 포트를 열지 않습니다.
 그래서 PC에 MySQL이 설치되어 있어도 3306 충돌이 없습니다.
 
+## CI/CD (Jenkins)
+
+`Jenkinsfile`이 Chapter 02의 손 배포를 그대로 자동화합니다.
+
+| stage | 하는 일 |
+|---|---|
+| Checkout | GitHub에서 코드 받기 |
+| Prepare .env | Jenkins Credentials(Secret file, ID `soldesk-env`)의 .env를 작업 폴더로 복사 |
+| Build & Test | `docker compose build` (backend 테스트 포함, 실패하면 중단) |
+| Deploy | `docker compose up -d` |
+| Health Check | `http://host.docker.internal:3000/api/health` 응답 확인 |
+
+- 트리거: Poll SCM으로 2분마다 GitHub 확인 (GitHub webhook은 내 PC의 Jenkins까지 닿지 않음)
+- 필요 조건: Jenkins 컨테이너에 Docker CLI · compose 플러그인 설치, docker.sock 연결 (Chapter 01 jenkins-lab 참고)
+
 ## 실습용 설정 (실제 서비스에서는 바꿀 것)
 
 - **CSRF 보호 꺼짐** — `backend/.../config/SecurityConfig.java`
