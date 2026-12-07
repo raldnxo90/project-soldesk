@@ -9,7 +9,7 @@ pipeline {
     }
 
     triggers {
-        pollSCM('H/2 * * * *')      // 2분마다 GitHub에 새 커밋이 있는지 확인
+        pollSCM('H/15 * * * *')      // 2분마다 GitHub에 새 커밋이 있는지 확인
         githubPush()   // GitHub에 푸시가 있을 때도 트리거
     }
 
